@@ -1,53 +1,69 @@
-import streamlit as st
-from engine.brief import generate_brief
-from engine.project import create_project
-from engine.quality import check_project
-from engine.workflow import get_workflow
 
-st.set_page_config(page_title="KAALREKH Documentary Studio", page_icon="⌛", layout="wide")
+import streamlit as st
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+st.set_page_config(
+    page_title="KAALREKH Documentary Studio",
+    page_icon="⌛",
+    layout="wide"
+)
 
 st.title("⌛ KAALREKH")
-st.caption("UNCOVERING THE PAST. EXPLORING THE TRUTH. | HISTORY • DOCUMENTARY • UNTOLD STORIES")
+st.caption("UNCOVERING THE PAST. EXPLORING THE TRUTH.")
 st.divider()
+
 st.header("DOCUMENTARY STUDIO")
 
-with st.form("project_form"):
-    topic = st.text_input("Documentary Topic", placeholder="उदाहरण: सिंधु घाटी सभ्यता के रहस्य")
-    language = st.selectbox("Documentary Language", ["Hindi", "English"])
-    duration = st.selectbox("Target Duration", ["12–15 Minutes", "15–20 Minutes"])
-    submitted = st.form_submit_button("CREATE PROJECT BRIEF", type="primary")
+topic = st.text_input(
+    "Documentary Topic",
+    placeholder="उदाहरण: सिंधु घाटी सभ्यता के रहस्य"
+)
 
-if submitted:
+language = st.selectbox(
+    "Documentary Language",
+    ["Hindi", "English"]
+)
+
+duration = st.selectbox(
+    "Target Duration",
+    ["12–15 Minutes", "15–20 Minutes"]
+)
+
+if st.button("CREATE DOCUMENTARY PROJECT", type="primary"):
+
     if not topic.strip():
         st.error("कृपया Documentary Topic लिखें।")
-    else:
-        project = create_project(topic, language, duration)
-        brief = generate_brief(topic, language, duration)
-        project["brief"] = brief
-        project["workflow"] = get_workflow()
-        result = check_project(topic, brief)
-        st.session_state["project"] = project
-        st.session_state["brief"] = brief
-        st.session_state["quality"] = result
-        st.success(f"Project brief तैयार है — ID: {project['project_id']}")
 
-if "brief" in st.session_state:
-    st.subheader("PROJECT BRIEF")
-    st.text_area("Generated Brief", st.session_state["brief"], height=330)
-    st.download_button("DOWNLOAD PROJECT BRIEF", st.session_state["brief"],
-                       file_name="kaalrekh_project_brief.txt")
-    q = st.session_state["quality"]
-    st.subheader("QUALITY CHECK")
-    st.write(f"{q['passed_checks']} / {q['total_checks']} planning checks passed")
-    st.subheader("PRODUCTION WORKFLOW")
-    for item in st.session_state["project"]["workflow"]:
-        st.write(f"{item['step']}. {item['name']} — {item['status']}")
+    else:
+        st.session_state["topic"] = topic
+        st.session_state["language"] = language
+        st.session_state["duration"] = duration
+
+        st.success("Documentary Project तैयार है!")
+
+if "topic" in st.session_state:
+
+    st.subheader("PROJECT DETAILS")
+    st.write("Topic:", st.session_state["topic"])
+    st.write("Language:", st.session_state["language"])
+    st.write("Duration:", st.session_state["duration"])
+
+    st.info(
+        "AI Research, Fact Checking, Script Generation, "
+        "Voiceover, Visual Production और MP4 Rendering "
+        "अभी अगले integration चरणों में जोड़े जाएँगे।"
+    )
 
 st.divider()
-st.subheader("ENGINE STATUS")
-st.info("यह starter अभी Project Brief और workflow बनाता है। वास्तविक AI research, voice generation, visual generation और MP4 rendering integrations अभी connect नहीं हैं।")
-st.write("Research & fact-check: Not connected")
-st.write("Hindi voiceover: Not connected")
-st.write("Visual generation: Not connected")
-st.write("Video editing/rendering: Not connected")
-st.caption("सुरक्षा: API keys को GitHub में न डालें। उन्हें deployment secrets/environment variables में रखें।")
+st.subheader("PRODUCTION STATUS")
+
+st.write("Research: Not Connected")
+st.write("Fact Checking: Not Connected")
+st.write("Hindi Voiceover: Not Connected")
+st.write("Cinematic Visuals: Not Connected")
+st.write("Video Rendering: Not Connected")
+
+st.caption("KAALREKH Documentary Automation Studio")
