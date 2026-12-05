@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="KAALREKH Hindi History Documentary Production Studio">
+  <title>KAALREKH | Documentary Studio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #100f0d;
+      color: #eee8dc;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 28px 18px;
+      text-align: center;
+      background: linear-gradient(135deg, #211b12, #11100e);
+      border-bottom: 1px solid #94713b;
+    }
+
+    h1 {
+      margin: 0;
+      color: #d8b36b;
+      letter-spacing: 5px;
+      font-size: 32px;
+    }
+
+    .tagline {
+      color: #b9a98a;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .category {
+      color: #8d826e;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 760px;
+      padding: 16px;
+      margin: auto;
+    }
+
+    .card {
+      background: #1c1a16;
+      border: 1px solid #403729;
+      border-radius: 12px;
+      padding: 19px;
+      margin: 17px 0;
+    }
+
+    h2 {
+      color: #d8b36b;
+      font-size: 17px;
+      margin: 0 0 12px;
+    }
+
+    label {
+      display: block;
+      color: #d4c8b2;
+      margin: 14px 0 7px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #51432f;
+      background: #11100e;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #b18a48;
+      border-color: #b18a48;
+    }
+
+    input[readonly] {
+      color: #b9a98a;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #b18a48;
+      color: #17120a;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    .status {
+      padding: 11px 12px;
+      margin: 9px 0;
+      border-radius: 7px;
+      background: #28241e;
+      border-left: 3px solid #887044;
+      font-size: 13px;
+    }
+
+    .pending {
+      color: #c9b995;
+    }
+
+    .small {
+      color: #a79d8d;
+      font-size: 12px;
+    }
+
+    #output {
+      min-height: 100px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #11100e;
+      border: 1px solid #393126;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      color: #e3d9c8;
+    }
+
+    #message {
+      margin-top: 10px;
+      color: #d8b36b;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 12px;
+      color: #777064;
+      font-size: 11px;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 27px;
+      }
+
+      main {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>KAALREKH</h1>
+    <div class="tagline">
+      UNCOVERING THE PAST. EXPLORING THE TRUTH.
+    </div>
+    <div class="category">
+      HISTORY • DOCUMENTARY • UNTOLD STORIES
+    </div>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>DOCUMENTARY STUDIO</h2>
+
+      <p class="small">
+        अपने Documentary Topic से नया Production Brief तैयार करें।
+      </p>
+
+      <label for="topic">Documentary Topic</label>
+
+      <input
+        id="topic"
+        type="text"
+        maxlength="200"
+        placeholder="उदाहरण: सिंधु घाटी सभ्यता के रहस्य"
+      >
+
+      <label for="language">Documentary Language</label>
+
+      <input
+        id="language"
+        type="text"
+        value="Hindi"
+        readonly
+      >
+
+      <label for="duration">Target Duration</label>
+
+      <input
+        id="duration"
+        type="text"
+        value="12–15 Minutes"
+        readonly
+      >
+
+      <button type="button" id="createButton">
+        CREATE PROJECT BRIEF
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>PRODUCTION WORKFLOW</h2>
+
+      <div class="status pending">
+        01 · Historical Research — ChatGPT workflow
+      </div>
+
+      <div class="status pending">
+        02 · Hindi Documentary Script — Pending
+      </div>
+
+      <div class="status pending">
+        03 · Hindi Voiceover — Not connected
+      </div>
+
+      <div class="status pending">
+        04 · Cinematic Visuals & Animation — Not connected
+      </div>
+
+      <div class="status pending">
+        05 · Background Music & Sound Effects — Not connected
+      </div>
+
+      <div class="status pending">
+        06 · Video Editing & Rendering — Not connected
+      </div>
+
+      <div class="status pending">
+        07 · Final MP4 & Thumbnail — Pending
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>PROJECT BRIEF</h2>
+
+      <div id="output" aria-live="polite">
+        अभी कोई Project Brief नहीं बना है।
+      </div>
+
+      <button type="button" id="copyButton">
+        COPY PROJECT BRIEF
+      </button>
+    </section>
+
+    <section class="card">
+      <h2>ENGINE STATUS</h2>
+
+      <div class="status">
+        Dashboard Code — This page
+      </div>
+
+      <div class="status">
+        AI Connections — Not configured
+      </div>
+
+      <div class="status">
+        Voiceover Engine — Not connected
+      </div>
+
+      <div class="status">
+        Rendering Engine — Not connected
+      </div>
+
+      <div class="status">
+        Final Export — Not available yet
+      </div>
+
+      <p class="small">
+        यह अभी Dashboard का शुरुआती Frontend है।
+        वास्तविक AI, Voiceover और Video Rendering
+        सुविधाएँ अगले Development चरणों में जोड़ी जाएँगी।
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    KAALREKH DOCUMENTARY STUDIO<br>
+    UNCOVERING THE PAST. EXPLORING THE TRUTH.
+  </footer>
+
+  <script>
+    "use strict";
+
+    let projectBrief = "";
+
+    const topicInput = document.getElementById("topic");
+    const output = document.getElementById("output");
+    const message = document.getElementById("message");
+
+    function createBrief() {
+      const topic = topicInput.value.trim();
+
+      if (!topic) {
+        message.textContent = "पहले Documentary Topic लिखें।";
+        topicInput.focus();
+        return;
+      }
+
+      projectBrief =
+`KAALREKH DOCUMENTARY PROJECT
+
+TOPIC:
+${topic}
+
+LANGUAGE:
+Hindi
+
+TARGET DURATION:
+12–15 Minutes
+
+PRODUCTION REQUIREMENTS:
+
+01. Historical research using reliable sources.
+02. Fact-check dates, names and historical claims.
+03. Clearly identify disputed historical theories.
+04. Write a detailed Hindi documentary script.
+05. Prepare natural Hindi narration.
+06. Create a cinematic scene-by-scene visual plan.
+07. Plan maps, animations and historical visuals.
+08. Add suitable background music and sound effects.
+09. Prepare subtitles and editing instructions.
+10. Perform a final quality check.
+
+FINAL DELIVERABLES:
+
+- 1080p MP4 Documentary
+- 1280x720 PNG Thumbnail
+- Hindi Documentary Script
+- Voiceover Audio
+- Sources and Fact-check Notes
+
+IMPORTANT:
+Distinguish established facts from theories and uncertain claims. Do not invent historical evidence.`;
+
+      output.textContent = projectBrief;
+      message.textContent = "Project Brief सफलतापूर्वक तैयार हुआ।";
+    }
+
+    async function copyBrief() {
+      if (!projectBrief) {
+        message.textContent = "पहले Project Brief तैयार करें।";
+        return;
+      }
+
+      try {
+        if (navigator.clipboard &&
+            window.isSecureContext) {
+          await navigator.clipboard.writeText(projectBrief);
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = projectBrief;
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+
+          const copied = document.execCommand("copy");
+          temporary.remove();
+
+          if (!copied) {
+            throw new Error("Copy unavailable");
+          }
+        }
+
+        message.textContent = "Project Brief कॉपी हो गया!";
+      } catch (error) {
+        message.textContent =
+          "कॉपी नहीं हुआ। कृपया Brief को मैन्युअली कॉपी करें।";
+      }
+    }
+
+    document
+      .getElementById("createButton")
+      .addEventListener("click", createBrief);
+
+    document
+      .getElementById("copyButton")
+      .addEventListener("click", copyBrief);
+
+    topicInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        createBrief();
+      }
+    });
+  </script>
+
+</body>
+</html>
