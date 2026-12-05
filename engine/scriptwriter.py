@@ -1,26 +1,43 @@
-
 import os
 import requests
 
 
-def generate_script(topic, research, language="Hindi", duration="12–15 Minutes"):
-    if not topic.strip():
-        raise ValueError("Documentary topic is required.")
+API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+MODEL = "gemini-3.8-flash"
 
-    if not research.strip():
-        raise ValueError("Research content is required.")
+
+def generate_script(
+    topic,
+    research,
+    language="Hindi",
+    duration="12–15 Minutes"
+):
+    if not topic or not topic.strip():
+        return {
+            "success": False,
+            "message": "Documentary topic is required."
+        }
+
+    if not research or not research.strip():
+        return {
+            "success": False,
+            "message": "Research content is required."
+        }
 
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        raise ValueError("GEMINI_API_KEY is not configured.")
+        return {
+            "success": False,
+            "message": "GEMINI_API_KEY is not configured."
+        }
 
     word_target = 1800 if duration == "12–15 Minutes" else 2500
 
     prompt = f"""
 You are a professional historical documentary scriptwriter.
 
-Write a complete {language} documentary narration.
+Write a complete, engaging documentary narration in {language}.
 
 TOPIC: {topic}
 DURATION: {duration}
@@ -46,38 +63,84 @@ RULES:
 - Explain disputed theories fairly.
 - Make the script suitable for voiceover.
 - Include scene headings and narration.
+- Do not invent quotations or sources.
+- Maintain a documentary storytelling style.
 """
 
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/"
-        "models/gemini-2.5-flash:generateContent"
-    )
+    headers = {
+        "x-goog-api-key": api_key,
+        "Content-Type": "application/json"
+    }
+
+    payload = {
+        "model": MODEL,
+        "input": prompt
+    }
 
     try:
         response = requests.post(
-            url,
-            params={"key": api_key},
-            json={
-                "contents": [
-                    {"parts": [{"text": prompt}]}
-                ]
-            },
-            timeout=120
+            API_URL,
+            headers=headers,
+            json=payload,
+            timeout=180
         )
 
-        response.raise_for_status()
-        data = response.json()
+        if not response.ok:
+            try:
+                error_data = response.json()
+                message = error_data.get(
+                    "error", {}
+                ).get("message", "Unknown API error")
+            except ValueError:
+                message = "Google API returned an unreadable error."
 
-        script = data["candidates"][0]["content"]["parts"][0]["text"]
+            return {
+                "success": False,
+                "message": f"Gemini API Error ({response.status_code}): {message}"
+            }
+
+        data = response.json()
+        script = data.get("output_text", "")
+
+        if not script:
+            interaction = data.get("interaction", data)
+            steps = interaction.get("steps", [])
+            text_parts = []
+
+            for step in steps:
+                if step.get("type") == "model_output":
+                    for part in step.get("content", []):
+                        if part.get("type") == "text":
+                            text_parts.append(part.get("text", ""))
+
+            script = "\n".join(text_parts).strip()
+
+        if not script:
+            return {
+                "success": False,
+                "message": "Gemini returned an empty script."
+            }
 
         return {
             "success": True,
             "script": script
         }
 
-    except (requests.RequestException, KeyError, IndexError) as error:
+    except requests.Timeout:
         return {
             "success": False,
-            "message": str(error)
+            "message": "Script generation timed out. Please try again."
+        }
+
+    except requests.RequestException:
+        return {
+            "success": False,
+            "message": "Could not connect to Gemini API."
+        }
+
+    except (ValueError, KeyError, TypeError):
+        return {
+            "success": False,
+            "message": "Gemini returned an unexpected response format."
         }
         
