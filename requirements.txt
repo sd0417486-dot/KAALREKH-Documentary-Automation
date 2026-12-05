@@ -1,5 +1,1 @@
-streamlit
-requests
-python-dotenv
-Pillow
-numpy
+streamlit>=1.36,<2.0
